@@ -1,6 +1,6 @@
 # OpenPage Studio
 
-[![Open the builder](https://img.shields.io/badge/Open_the_builder-live-c6ff3d?style=flat-square&logo=github&logoColor=black)](https://abhinavspambox.github.io/projects/openpage-studio/app/) ![No build step](https://img.shields.io/badge/build_step-none-success?style=flat-square) ![Vanilla JS](https://img.shields.io/badge/JavaScript-ES_modules-F7DF1E?style=flat-square&logo=javascript&logoColor=black) [![License: MIT](https://img.shields.io/badge/license-MIT-blue?style=flat-square)](LICENSE)
+[![Open the builder](https://img.shields.io/badge/Open_the_builder-live-c6ff3d?style=flat-square&logo=github&logoColor=black)](https://abhinav-tarkar.github.io/projects/openpage-studio/app/) ![No build step](https://img.shields.io/badge/build_step-none-success?style=flat-square) ![Vanilla JS](https://img.shields.io/badge/JavaScript-ES_modules-F7DF1E?style=flat-square&logo=javascript&logoColor=black) [![License: MIT](https://img.shields.io/badge/license-MIT-blue?style=flat-square)](LICENSE)
 
 **A free, open-source website builder. No account, no paywall, no subscription, no lock-in.**
 
@@ -21,14 +21,14 @@ HTML/CSS/JS that you can host for free on GitHub Pages, Cloudflare Pages or Netl
 
 It's plain JavaScript (ES modules) with **zero runtime dependencies and no build step**. Fork it, open it, and it runs.
 
-**Try it live:** https://abhinavspambox.github.io/projects/openpage-studio/app/ · [Project page](https://abhinavspambox.github.io/projects/openpage-studio/)
+**Try it live:** https://abhinav-tarkar.github.io/projects/openpage-studio/app/ · [Project page](https://abhinav-tarkar.github.io/projects/openpage-studio/)
 
 ---
 
 ## Quick start
 
 ```bash
-git clone https://github.com/abhinavspambox/openpage-studio.git
+git clone https://github.com/abhinav-tarkar/openpage-studio.git
 cd openpage-studio
 python3 -m http.server 8080      # or: npx serve .
 # open http://localhost:8080
