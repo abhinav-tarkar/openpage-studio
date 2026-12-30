@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>OpenPage Studio — free, open-source website builder</title>
+  <title>OpenPage Studio: free, open-source website builder</title>
   <meta name="description" content="Build, customize and export websites for free. Visual editor, free AI helpers, local storage, static export for GitHub Pages, Cloudflare Pages and Netlify. MIT licensed.">
-  <meta name="theme-color" content="#4f46e5">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%234f46e5'/%3E%3Cpath d='M9 10h14M9 16h9M9 22h12' stroke='white' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+  <meta name="theme-color" content="#1d2022">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%231d2022'/%3E%3Cpath fill='white' d='M9 8h14v16H9z'/%3E%3Cpath d='M5 9V5h4M23 5h4v4M27 23v4h-4M9 27H5v-4' stroke='%23ff5a1f' stroke-width='3' fill='none'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="styles/app.css">
   <!-- Lucide icons (ISC), vendored so the builder and exports work offline. -->
   <script src="vendor/lucide.min.js"></script>
@@ -16,7 +16,7 @@
   <div class="app">
     <header class="topbar">
       <div class="brand" aria-label="OpenPage Studio">
-        <svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><rect width="32" height="32" rx="8" fill="currentColor"/><path d="M9 10h14M9 16h9M9 22h12" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg>
+        <svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><rect width="32" height="32" fill="#1d2022"/><path fill="#fff" d="M9 8h14v16H9z"/><path d="M5 9V5h4M23 5h4v4M27 23v4h-4M9 27H5v-4" stroke="#ff5a1f" stroke-width="3" fill="none"/></svg>
         <span class="brand-name">OpenPage <b>Studio</b></span>
       </div>
       <div class="project">
@@ -28,6 +28,7 @@
       </div>
       <div class="tb-group">
         <button id="btn-undo" class="btn btn-icon" type="button" title="Undo (Ctrl+Z)" aria-label="Undo" disabled><i data-lucide="undo-2" class="ic"></i></button>
+        <div id="history" class="ticks-rail" role="group" aria-label="Steps you can go back or forward to"></div>
         <button id="btn-redo" class="btn btn-icon" type="button" title="Redo (Ctrl+Shift+Z)" aria-label="Redo" disabled><i data-lucide="redo-2" class="ic"></i></button>
       </div>
       <div id="devices" class="tb-group devices" role="group" aria-label="Preview size"></div>
@@ -51,6 +52,7 @@
 
     <main class="canvas">
       <div id="frame-wrap" class="frame-wrap">
+        <p id="frame-size" class="frame-size" aria-live="polite"></p>
         <iframe id="preview" title="Website preview" sandbox="allow-scripts allow-popups"></iframe>
       </div>
     </main>

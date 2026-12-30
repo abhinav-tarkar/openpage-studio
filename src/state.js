@@ -32,6 +32,7 @@ export const store = {
   get selected() { return project?.sections.find((s) => s.id === selectedId) || null; },
   get canUndo() { return past.length > 0; },
   get canRedo() { return future.length > 0; },
+  get steps() { return { at: past.length, total: past.length + future.length }; },
   get saveState() { return saveState; },
 
   subscribe(fn) {
@@ -83,6 +84,19 @@ export const store = {
     past.push(JSON.stringify(project));
     project = JSON.parse(future.pop());
     lastKey = null;
+    persist();
+    emit('history');
+  },
+
+  /** Jump to a step in one go: 0 is the oldest one kept, steps.total the newest. */
+  go(step) {
+    const to = Math.max(0, Math.min(past.length + future.length, step));
+    if (to === past.length) return;
+    while (past.length > to) { future.push(JSON.stringify(project)); project = JSON.parse(past.pop()); }
+    while (past.length < to) { past.push(JSON.stringify(project)); project = JSON.parse(future.pop()); }
+    lastKey = null;
+    if (!project.sections.some((s) => s.id === selectedId)) selectedId = null;
+    saveState = 'saving';
     persist();
     emit('history');
   },
