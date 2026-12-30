@@ -7,7 +7,7 @@ import { join } from 'node:path';
 import { esc, safeUrl, contrastRatio, ensureContrast, extractJson, slugify } from '../src/util.js';
 import { SECTIONS, createSection, coerceProps } from '../src/sections/index.js';
 import { newProject, normaliseProject, TEMPLATES } from '../src/templates.js';
-import { renderDocument, renderBody, anchorsFor } from '../src/render.js';
+import { renderDocument, renderBody, anchorsFor, LUCIDE_CDN } from '../src/render.js';
 import { auditProject, applyFix } from '../src/audit.js';
 import { createZip, crc32 } from '../src/zip.js';
 import { buildSiteFiles, inlineIcons, extractImages } from '../src/export.js';
@@ -205,6 +205,11 @@ test('AI pipeline validates model output (mocked OpenAI-compatible server)', asy
     const better = await improveSection(settings, createSection('cta'));
     assert.equal(typeof better.title, 'string');
   } finally { globalThis.fetch = realFetch; }
+});
+
+test('the fallback icon library is pinned to the vendored version', () => {
+  const vendored = readFileSync(new URL('../vendor/lucide.min.js', import.meta.url), 'utf8').match(/lucide v([\d.]+)/)[1];
+  assert.equal(LUCIDE_CDN, `https://unpkg.com/lucide@${vendored}`);
 });
 
 for (const [name, fn] of tests) {
