@@ -1,5 +1,7 @@
 # OpenPage Studio
 
+> **Archived.** This project is finished and no longer developed or updated for security. The code stays here to read and reuse. My current work is at [abhinav-tarkar.github.io](https://abhinav-tarkar.github.io/).
+
 [![Open the builder](https://img.shields.io/badge/Open_the_builder-live-c6ff3d?style=flat-square&logo=github&logoColor=black)](https://abhinav-tarkar.github.io/openpage-studio/) ![No build step](https://img.shields.io/badge/build_step-none-success?style=flat-square) ![Vanilla JS](https://img.shields.io/badge/JavaScript-ES_modules-F7DF1E?style=flat-square&logo=javascript&logoColor=black) [![License: MIT](https://img.shields.io/badge/license-MIT-blue?style=flat-square)](LICENSE)
 
 **A free, open-source website builder. No account, no paywall, no subscription, no lock-in.**
