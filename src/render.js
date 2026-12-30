@@ -4,7 +4,8 @@ import { REGISTRY } from './sections/index.js';
 import { themeCss, fontsHref } from './theme.js';
 import { SITE_CSS, SITE_JS } from './site-assets.js';
 
-export const LUCIDE_CDN = 'https://unpkg.com/lucide@latest';
+// The same version as vendor/lucide.min.js. Never "latest": a new release could change or drop an icon on sites already published.
+export const LUCIDE_CDN = 'https://unpkg.com/lucide@1.77.0';
 export const TAILWIND_CDN = 'https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4';
 
 /** Make section anchors unique and URL-safe. */
