@@ -98,6 +98,7 @@ async function boot() {
   const preview = initPreview({
     iframe: $('#preview'),
     wrap: $('#frame-wrap'),
+    label: $('#frame-size'),
     onSelect: (sid) => { store.select(sid); ctx.openInspector(); },
   });
 
@@ -123,7 +124,24 @@ async function boot() {
   $('#btn-rename').addEventListener('click', renameProject);
   $('#scrim').addEventListener('click', closeSheets);
 
+  // History ticks: the last dozen steps around where you are. Built once per change, moved with a transform.
+  const rail = $('#history');
+  const drawHistory = () => {
+    const { at, total } = store.steps;
+    rail.hidden = !total;
+    const shown = Math.min(total, 12), first = Math.max(0, Math.min(at - 8, total - shown));
+    const now = rail.querySelector('.tick-now') || h('span', { class: 'tick-now', 'aria-hidden': 'true' });
+    rail.querySelectorAll('.tick').forEach((t) => t.remove());
+    for (let i = first; i <= first + shown; i++) {
+      rail.append(h('button', { type: 'button', class: `tick${i > at ? ' ahead' : ''}`, title: i === at ? 'You are here' : i < at ? `Back ${at - i}` : `Forward ${i - at}`, 'aria-label': i === at ? 'Current step' : i < at ? `Go back ${at - i}` : `Go forward ${i - at}`, onClick: () => store.go(i) }));
+    }
+    if (!now.isConnected) rail.append(now);
+    now.style.setProperty('--at', at - first);
+  };
+  drawHistory();
+
   store.subscribe((type) => {
+    if (type !== 'saved' && type !== 'select') drawHistory();
     $('#btn-undo').disabled = !store.canUndo;
     $('#btn-redo').disabled = !store.canRedo;
     const st = $('#save-status');

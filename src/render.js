@@ -84,9 +84,13 @@ function headTags(project, { cssHref, inlineCss, includeLucide }) {
 
 export const PREVIEW_CSS = `/*preview*/
 .os-sel{display:contents}
-.os-sel>*{transition:outline-color .12s}
-.os-sel:hover>*{outline:2px dashed rgb(99 102 241/.55);outline-offset:-2px}
-.os-sel.is-selected>*{outline:2px solid #6366f1;outline-offset:-2px}
+.os-sel:not(.is-selected):hover>*{outline:2px dashed #ff5a1f;outline-offset:-2px}
+#os-frame{position:absolute;left:0;top:0;width:0;height:0;z-index:2147483000;pointer-events:none}
+#os-frame i{position:absolute;left:0;top:0;display:block;background:#ff5a1f;transform-origin:0 0;transition:transform .26s cubic-bezier(.2,1.25,.3,1)}
+#os-frame .e{width:1px;height:1px}
+#os-frame .c{width:12px;height:12px;box-shadow:0 0 0 2px #fff}
+#os-frame.jump i{transition:none}
+@media (prefers-reduced-motion:reduce){#os-frame i{transition:none}}
 `;
 
 /** Script injected only into the builder preview iframe. */
@@ -94,8 +98,18 @@ const PREVIEW_JS = `(function(){
   var post=function(m){parent.postMessage(Object.assign({source:'os-preview'},m),'*')};
   var icons=function(){try{window.lucide&&window.lucide.createIcons()}catch(e){}};
   var selected=null;
+  // One frame for the whole page: it snaps from section to section with transforms, instead of a border appearing on each.
+  var frame=document.createElement('div');frame.id='os-frame';frame.hidden=true;frame.innerHTML='<i class="e"></i><i class="e"></i><i class="e"></i><i class="e"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i>';document.body.appendChild(frame);
+  var place=function(jump){var s=selected&&document.querySelector('[data-os-sid="'+selected+'"]'),t=s&&s.firstElementChild;
+    if(!t||!t.getClientRects().length){frame.hidden=true;return}
+    var b=t.getBoundingClientRect(),x=b.left+scrollX,y=b.top+scrollY,w=b.width,h=b.height,p=frame.children;
+    frame.classList.toggle('jump',!!jump||frame.hidden);frame.hidden=false;
+    var set=function(i,tx,ty,sx,sy){p[i].style.transform='translate('+tx+'px,'+ty+'px)'+(sx?' scale('+sx+','+sy+')':'')};
+    set(0,x,y,w,3);set(1,x,y+h-3,w,3);set(2,x,y,3,h);set(3,x+w-3,y,3,h);
+    set(4,x,y);set(5,x+w-12,y);set(6,x,y+h-12);set(7,x+w-12,y+h-12)};
+  new ResizeObserver(function(){place(true)}).observe(document.getElementById('os-root'));
   var mark=function(scroll){document.querySelectorAll('.os-sel.is-selected').forEach(function(n){n.classList.remove('is-selected')});
-    if(!selected)return;var el=document.querySelector('[data-os-sid="'+selected+'"]');if(!el)return;el.classList.add('is-selected');
+    if(!selected){place();return}var el=document.querySelector('[data-os-sid="'+selected+'"]');if(!el){place();return}el.classList.add('is-selected');place();
     if(scroll){var f=el.firstElementChild;f&&f.scrollIntoView({behavior:'smooth',block:'start'})}};
   document.addEventListener('click',function(e){
     if(e.target.closest('[data-os-toggle]'))return;

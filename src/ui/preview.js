@@ -15,7 +15,7 @@ export const DEVICES = {
   mobile: { width: 390, label: 'Mobile', icon: 'smartphone' },
 };
 
-export function initPreview({ iframe, wrap, onSelect }) {
+export function initPreview({ iframe, wrap, label, onSelect }) {
   let ready = false;
   let signature = '';
   let device = 'desktop';
@@ -51,18 +51,24 @@ export function initPreview({ iframe, wrap, onSelect }) {
     if (e.data.type === 'select') { pickedInPreview = e.data.sid; onSelect?.(e.data.sid); }
   });
 
-  function layout() {
+  function layout(morph = false) {
+    const from = morph && !matchMedia('(prefers-reduced-motion: reduce)').matches ? iframe.getBoundingClientRect() : null;
     const avail = wrap.clientWidth - 24;
     const target = device === 'desktop' ? Math.max(avail, 1024) : DEVICES[device].width;
     const width = device === 'desktop' && avail >= 1024 ? avail : target;
     const scale = Math.min(1, avail / width);
     iframe.style.width = `${width}px`;
-    iframe.style.height = `${(wrap.clientHeight - 24) / scale}px`;
+    iframe.style.height = `${(wrap.clientHeight - parseFloat(getComputedStyle(wrap).paddingTop) - 12) / scale}px`;
     iframe.style.transform = scale < 1 ? `scale(${scale})` : '';
     wrap.dataset.device = device;
-    wrap.style.setProperty('--frame-w', `${width * scale}px`);
+    if (label) label.textContent = `${DEVICES[device].label}, ${Math.round(width)} px wide${scale < 1 ? `, shown at ${Math.round(scale * 100)}%` : ''}`;
+    // The new size applies at once and only a transform is animated, so the page inside is laid out a single time.
+    if (from?.width) {
+      const to = iframe.getBoundingClientRect();
+      iframe.animate([{ transform: `scale(${(scale * from.width) / to.width}, ${(scale * from.height) / to.height})` }, { transform: `scale(${scale})` }], { duration: 300, easing: 'cubic-bezier(.2, .8, .2, 1)' });
+    }
   }
-  new ResizeObserver(layout).observe(wrap);
+  new ResizeObserver(() => layout()).observe(wrap);
 
   store.subscribe((type) => {
     if (type === 'load') full();
@@ -71,7 +77,7 @@ export function initPreview({ iframe, wrap, onSelect }) {
   });
 
   return {
-    setDevice(d) { device = d; layout(); },
+    setDevice(d) { device = d; layout(true); },
     get device() { return device; },
     reload: full,
   };
